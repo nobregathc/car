@@ -1,6 +1,9 @@
 #!/bin/sh
 set -e
 
+# Garante que nao fica em modo Vite dev server
+rm -f public/hot
+
 # Se estiver configurado para migrar, executa as migracoes
 if [ "$RUN_MIGRATIONS" != "false" ]; then
     echo "A verificar e executar migracoes da base de dados..."
@@ -10,6 +13,7 @@ fi
 # Otimizacoes para producao
 if [ "$APP_ENV" = "production" ]; then
     echo "A aplicar cache de rotas e configuracoes..."
+    php artisan optimize:clear || true
     php artisan config:cache || true
     php artisan route:cache || true
     php artisan view:cache || true
