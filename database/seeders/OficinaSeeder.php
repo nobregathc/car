@@ -54,7 +54,10 @@ class OficinaSeeder extends Seeder
             ['descricao' => 'Carga e manutenção de ar condicionado, desinfeção do habitáculo e troca de filtros.']
         );
 
-        // 3. Serviços
+        // Limpar quaisquer imagens antigas (ex: Unsplash) para usar apenas Cloudinary
+        Servico::where('imagem_url', 'like', '%unsplash.com%')->update(['imagem_url' => null]);
+
+        // 3. Serviços (as fotografias são carregadas via Cloudinary pelo painel Admin)
         $s1 = Servico::updateOrCreate(
             ['nome' => 'Mudança de Óleo e Filtros'],
             [
@@ -62,7 +65,6 @@ class OficinaSeeder extends Seeder
                 'descricao' => 'Substituição de óleo de motor 100% sintético homologado e todos os filtros (óleo, ar, combustível e habitáculo).',
                 'preco' => 89.90,
                 'duracao_minutos' => 60,
-                'imagem_url' => 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?w=800',
             ]
         );
 
@@ -73,7 +75,6 @@ class OficinaSeeder extends Seeder
                 'descricao' => 'Substituição de pastilhas dianteiras ou traseiras com verificação do estado dos discos e fluido de travão.',
                 'preco' => 65.00,
                 'duracao_minutos' => 45,
-                'imagem_url' => 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800',
             ]
         );
 
@@ -84,7 +85,6 @@ class OficinaSeeder extends Seeder
                 'descricao' => 'Alinhamento a laser 3D aos eixos dianteiro e traseiro com relatório gráfico de cotas.',
                 'preco' => 35.00,
                 'duracao_minutos' => 30,
-                'imagem_url' => 'https://images.unsplash.com/photo-1578844251758-2f71da64c96f?w=800',
             ]
         );
 
@@ -95,7 +95,6 @@ class OficinaSeeder extends Seeder
                 'descricao' => 'Leitura completa de códigos de erro OBD2 em todas as centralinas (motor, ABS, airbag, etc.).',
                 'preco' => 40.00,
                 'duracao_minutos' => 30,
-                'imagem_url' => 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800',
             ]
         );
 
@@ -106,7 +105,6 @@ class OficinaSeeder extends Seeder
                 'descricao' => 'Recarga com gás R134a/R1234yf, vácuo ao circuito, teste de fugas e desinfeção com ozono.',
                 'preco' => 59.00,
                 'duracao_minutos' => 45,
-                'imagem_url' => 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800',
             ]
         );
 

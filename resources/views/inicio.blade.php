@@ -73,9 +73,7 @@
             @forelse($servicosRecentes as $servico)
                 <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-slate-700 transition shadow-lg group">
                     <div class="h-44 overflow-hidden relative">
-                        <img src="{{ $servico->imagem_url ?? 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=800' }}" 
-                             alt="{{ $servico->nome }}" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        @include('partials.servico-imagem', ['servico' => $servico, 'class' => 'w-full h-full object-cover group-hover:scale-105 transition duration-500'])
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900/90 text-amber-400 backdrop-blur border border-slate-800">
                             {{ $servico->categoria->nome }}
                         </span>

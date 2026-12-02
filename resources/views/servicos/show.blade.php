@@ -13,9 +13,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2">
             <!-- Imagem -->
             <div class="h-64 md:h-full relative overflow-hidden bg-slate-950">
-                <img src="{{ $servico->imagem_url ?? 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=800' }}" 
-                     alt="{{ $servico->nome }}" 
-                     class="w-full h-full object-cover">
+                @include('partials.servico-imagem', ['servico' => $servico, 'class' => 'w-full h-full object-cover'])
             </div>
 
             <!-- Informação do Serviço -->

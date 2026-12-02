@@ -61,12 +61,22 @@
                 </div>
             </div>
 
-            <div>
-                <label for="imagem" class="block text-sm font-medium text-slate-300 mb-1">Fotografia do Serviço (JPG, PNG, WEBP — máx. 2MB)</label>
-                <input type="file" name="imagem" id="imagem" accept="image/jpeg,image/png,image/webp" class="block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700 cursor-pointer">
-                @error('imagem')
-                    <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
-                @enderror
+            <div class="space-y-4 p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                <div>
+                    <label for="imagem" class="block text-sm font-medium text-slate-300 mb-1">Fotografia do Serviço (JPG, PNG, WEBP — máx. 5MB, enviada para o Cloudinary)</label>
+                    <input type="file" name="imagem" id="imagem" accept="image/jpeg,image/png,image/webp" class="block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700 cursor-pointer">
+                    @error('imagem')
+                        <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="imagem_url" class="block text-xs font-medium text-slate-400 mb-1">Ou colar URL direto do Cloudinary (opcional)</label>
+                    <input type="url" name="imagem_url" id="imagem_url" value="{{ old('imagem_url') }}" placeholder="https://res.cloudinary.com/seu-cloud/image/upload/..." class="block w-full rounded-xl bg-slate-950 border border-slate-700 text-white px-4 py-2 text-xs focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition">
+                    @error('imagem_url')
+                        <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
             </div>
 
             <div class="flex justify-end gap-3 pt-5 border-t border-slate-800">

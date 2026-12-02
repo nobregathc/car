@@ -1,9 +1,7 @@
 @if(isset($servicoDestaque) && $servicoDestaque)
     <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-slate-850 text-white rounded-2xl overflow-hidden mb-10 border border-slate-800 shadow-xl grid grid-cols-1 md:grid-cols-3">
         <div class="h-48 md:h-auto relative overflow-hidden">
-            <img src="{{ $servicoDestaque->imagem_url ?? 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=800' }}" 
-                 alt="{{ $servicoDestaque->nome }}" 
-                 class="w-full h-full object-cover">
+            @include('partials.servico-imagem', ['servico' => $servicoDestaque, 'class' => 'w-full h-full object-cover'])
             <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-slate-900/60 to-transparent"></div>
         </div>
         <div class="p-6 md:col-span-2 flex flex-col justify-between">

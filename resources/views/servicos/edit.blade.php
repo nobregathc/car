@@ -61,12 +61,36 @@
                 </div>
             </div>
 
-            <div>
-                <label for="imagem" class="block text-sm font-medium text-slate-300 mb-1">Substituir Fotografia (opcional)</label>
-                <input type="file" name="imagem" id="imagem" accept="image/jpeg,image/png,image/webp" class="block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700 cursor-pointer">
-                @error('imagem')
-                    <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
-                @enderror
+            <div class="space-y-4 p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                @if($servico->imagem_url)
+                    <div class="flex flex-wrap items-center gap-4 pb-3 border-b border-slate-800">
+                        <img src="{{ $servico->imagem_url }}" alt="{{ $servico->nome }}" class="w-24 h-16 object-cover rounded-lg border border-slate-700">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-xs font-semibold text-slate-300">Imagem atual no Cloudinary</p>
+                            <p class="text-[11px] text-slate-500 truncate">{{ $servico->imagem_url }}</p>
+                            <label class="inline-flex items-center gap-2 mt-2 text-xs text-red-400 cursor-pointer">
+                                <input type="checkbox" name="remover_imagem" value="1" class="rounded bg-slate-900 border-slate-700 text-red-500 focus:ring-red-500">
+                                Remover fotografia atual
+                            </label>
+                        </div>
+                    </div>
+                @endif
+
+                <div>
+                    <label for="imagem" class="block text-sm font-medium text-slate-300 mb-1">Substituir por novo ficheiro (enviado para o Cloudinary — máx. 5MB)</label>
+                    <input type="file" name="imagem" id="imagem" accept="image/jpeg,image/png,image/webp" class="block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700 cursor-pointer">
+                    @error('imagem')
+                        <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="imagem_url" class="block text-xs font-medium text-slate-400 mb-1">Ou colar URL direto do Cloudinary (opcional)</label>
+                    <input type="url" name="imagem_url" id="imagem_url" value="{{ old('imagem_url', $servico->imagem_url) }}" placeholder="https://res.cloudinary.com/seu-cloud/image/upload/..." class="block w-full rounded-xl bg-slate-950 border border-slate-700 text-white px-4 py-2 text-xs focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition">
+                    @error('imagem_url')
+                        <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
             </div>
 
             <div class="flex justify-end gap-3 pt-5 border-t border-slate-800">

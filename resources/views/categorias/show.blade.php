@@ -69,9 +69,7 @@
             @foreach($servicos as $servico)
                 <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden flex flex-col shadow-lg">
                     <div class="h-44 overflow-hidden relative">
-                        <img src="{{ $servico->imagem_url ?? 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=800' }}" 
-                             alt="{{ $servico->nome }}" 
-                             class="w-full h-full object-cover">
+                        @include('partials.servico-imagem', ['servico' => $servico, 'class' => 'w-full h-full object-cover'])
                     </div>
                     <div class="p-5 flex-grow flex flex-col justify-between">
                         <div>
