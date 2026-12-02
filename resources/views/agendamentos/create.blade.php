@@ -4,19 +4,16 @@
 
 @section('conteudo')
     <div class="max-w-2xl mx-auto">
-        <div class="mb-6">
-            <a href="{{ route('servicos.index') }}" class="text-xs font-semibold text-slate-400 hover:text-amber-400 transition flex items-center gap-1.5">
-                &larr; Voltar aos Serviços
+        <div class="mb-5">
+            <a href="{{ route('servicos.index') }}" class="text-xs font-medium text-slate-400 hover:text-amber-400 transition">
+                &larr; Voltar aos serviços
             </a>
         </div>
 
-        <div class="bg-slate-900 p-6 sm:p-10 rounded-3xl border border-slate-800 shadow-2xl">
-            <div class="flex items-center gap-3 mb-6">
-                <span class="w-3 h-8 bg-amber-500 rounded-full"></span>
-                <div>
-                    <h1 class="text-2xl font-black text-white">Marcar Agendamento</h1>
-                    <p class="text-xs text-slate-400 mt-0.5">Escolha o serviço, a data e o horário mais conveniente para si</p>
-                </div>
+        <div class="bg-slate-900/70 p-6 sm:p-8 rounded-2xl border border-slate-800/80">
+            <div class="mb-6">
+                <h1 class="text-xl font-bold text-white">Agendar Serviço</h1>
+                <p class="text-xs text-slate-400 mt-1">Selecione o serviço, data e hora.</p>
             </div>
 
             <form action="{{ route('agendamentos.store') }}" method="POST" class="space-y-5">

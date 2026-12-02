@@ -12,6 +12,7 @@ class PaginaController extends Controller
     public function inicio()
     {
         $servicosRecentes = Servico::with('categoria')
+            ->orderByRaw('imagem_url IS NULL ASC')
             ->latest()
             ->take(6)
             ->get();

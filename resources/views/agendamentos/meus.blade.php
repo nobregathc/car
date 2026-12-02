@@ -4,29 +4,18 @@
 
 @section('conteudo')
     <div class="max-w-5xl mx-auto">
-        <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
-            <div>
-                <h1 class="text-2xl font-black text-white flex items-center gap-2">
-                    <span class="w-2.5 h-6 bg-amber-500 rounded-full"></span>
-                    Os Meus Agendamentos
-                </h1>
-                <p class="text-xs text-slate-400 mt-1">Histórico e estado das suas marcações na AutoFix</p>
-            </div>
-            <a href="{{ route('agendamentos.create') }}" class="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-xl transition shadow-lg shadow-amber-500/20 flex items-center gap-2">
-                <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                Novo Agendamento
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+            <h1 class="text-xl font-semibold text-white">As Minhas Marcações</h1>
+            <a href="{{ route('agendamentos.create') }}" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs rounded-xl transition">
+                + Nova Marcação
             </a>
         </div>
 
         @if($agendamentos->isEmpty())
-            <div class="bg-slate-900 p-12 rounded-3xl border border-slate-800 text-center shadow-xl">
-                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-800/80 border border-slate-700 flex items-center justify-center text-amber-500">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                </div>
-                <h3 class="text-lg font-bold text-white mb-1">Ainda não tem agendamentos</h3>
-                <p class="text-xs text-slate-400 mb-6 max-w-sm mx-auto">Precisa de revisão, mudança de óleo ou diagnóstico? Agende agora com os nossos especialistas.</p>
-                <a href="{{ route('agendamentos.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-xl transition shadow-md">
-                    Marcar Agendamento
+            <div class="bg-slate-900/70 p-10 rounded-2xl border border-slate-800/80 text-center">
+                <p class="text-sm text-slate-400 mb-5">Ainda não tem marcações registadas.</p>
+                <a href="{{ route('agendamentos.create') }}" class="inline-flex px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs rounded-xl transition">
+                    Agendar serviço
                 </a>
             </div>
         @else
