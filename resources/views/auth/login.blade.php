@@ -4,18 +4,6 @@
         <p class="text-xs text-slate-400 mt-1">Inicie sessão para agendar e acompanhar as suas marcações</p>
     </div>
 
-    <!-- Acesso Rápido (Cliente de Demonstração) -->
-    <div class="mb-6 p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
-        <p class="text-[11px] font-medium text-slate-400 mb-2">Acesso rápido (conta de cliente):</p>
-        <button type="button" onclick="preencherLogin('test@example.com', 'password')" class="w-full p-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-medium text-left transition border border-slate-700 hover:border-slate-500 flex items-center justify-between cursor-pointer">
-            <span class="font-semibold text-slate-200 flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-slate-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
-                Utilizador / Cliente
-            </span>
-            <span class="text-[11px] text-slate-400">test@example.com</span>
-        </button>
-    </div>
-
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
@@ -61,11 +49,4 @@
             </button>
         </div>
     </form>
-
-    <script>
-        function preencherLogin(email, password) {
-            document.getElementById('email').value = email;
-            document.getElementById('password').value = password;
-        }
-    </script>
 </x-guest-layout>
