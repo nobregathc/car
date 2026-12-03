@@ -1,29 +1,19 @@
 <x-guest-layout>
     <div class="mb-6 text-center">
         <h1 class="text-2xl font-bold text-white">Iniciar Sessão</h1>
-        <p class="text-xs text-slate-400 mt-1">Aceda à plataforma AutoFix como Administrador ou Utilizador</p>
+        <p class="text-xs text-slate-400 mt-1">Inicie sessão para agendar e acompanhar as suas marcações</p>
     </div>
 
-    <!-- Acesso Rápido para Testes -->
+    <!-- Acesso Rápido (Cliente de Demonstração) -->
     <div class="mb-6 p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
-        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Acesso Rápido (1 Clique):</p>
-        <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="preencherLogin('admin@oficina.pt', 'admin123')" class="p-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-medium text-left transition border border-amber-500/30 hover:border-amber-500 flex flex-col cursor-pointer shadow-sm">
-                <span class="font-bold text-amber-400 flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0115 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L11 6.477V16h2a1 1 0 110 2H7a1 1 0 110-2h2V6.477L6.237 7.582l1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 015 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.788l1.599.799L9 4.323V3a1 1 0 011-1z" clip-rule="evenodd"/></svg>
-                    Administrador
-                </span>
-                <span class="text-[10px] text-slate-400 mt-0.5">admin@oficina.pt</span>
-            </button>
-
-            <button type="button" onclick="preencherLogin('test@example.com', 'password')" class="p-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-medium text-left transition border border-slate-700 hover:border-slate-500 flex flex-col cursor-pointer shadow-sm">
-                <span class="font-bold text-slate-200 flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5 text-slate-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
-                    Utilizador / Cliente
-                </span>
-                <span class="text-[10px] text-slate-400 mt-0.5">test@example.com</span>
-            </button>
-        </div>
+        <p class="text-[11px] font-medium text-slate-400 mb-2">Acesso rápido (conta de cliente):</p>
+        <button type="button" onclick="preencherLogin('test@example.com', 'password')" class="w-full p-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-medium text-left transition border border-slate-700 hover:border-slate-500 flex items-center justify-between cursor-pointer">
+            <span class="font-semibold text-slate-200 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-slate-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+                Utilizador / Cliente
+            </span>
+            <span class="text-[11px] text-slate-400">test@example.com</span>
+        </button>
     </div>
 
     <!-- Session Status -->
