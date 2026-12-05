@@ -14,7 +14,7 @@ return new class extends Migration
             $table->foreignId('servico_id')->constrained('servicos')->onDelete('cascade');
             $table->dateTime('data_hora');
             $table->string('veiculo')->nullable();
-            $table->string('estado')->default('pendente'); // pendente, confirmado, concluido, cancelado
+            $table->string('estado')->default('pendente');
             $table->text('observacoes')->nullable();
             $table->text('notas_admin')->nullable();
             $table->timestamps();

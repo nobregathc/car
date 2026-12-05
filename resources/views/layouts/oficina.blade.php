@@ -16,7 +16,6 @@
                 AutoFix
             </a>
 
-            <!-- Links de Navegação -->
             <div class="flex flex-wrap items-center gap-1 text-sm">
                 <a href="{{ route('inicio') }}" class="px-3 py-1.5 rounded-lg transition {{ request()->routeIs('inicio') ? 'text-amber-400 font-semibold bg-slate-900' : 'text-slate-400 hover:text-white' }}">
                     Início
@@ -52,7 +51,6 @@
                 </a>
             </div>
 
-            <!-- Área de Utilizador -->
             <div class="flex flex-wrap items-center gap-3 text-xs">
                 @guest
                     <a href="{{ route('login') }}" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">

@@ -5,7 +5,6 @@
 @section('conteudo')
     @include('partials.destaque')
 
-    <!-- Secção Categorias -->
     <section class="mb-12">
         <div class="flex justify-between items-center mb-5">
             <div class="flex items-center gap-3">
@@ -47,7 +46,6 @@
         </div>
     </section>
 
-    <!-- Secção Serviços Recentes -->
     <section>
         <div class="flex justify-between items-center mb-5">
             <div class="flex items-center gap-3">

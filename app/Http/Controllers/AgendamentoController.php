@@ -9,9 +9,6 @@ use Illuminate\Support\Carbon;
 
 class AgendamentoController extends Controller
 {
-    /**
-     * Formulário para cliente agendar serviço.
-     */
     public function create(Request $request)
     {
         $servicos = Servico::with('categoria')->orderBy('nome')->get();
@@ -20,9 +17,6 @@ class AgendamentoController extends Controller
         return view('agendamentos.create', compact('servicos', 'servicoSelecionadoId'));
     }
 
-    /**
-     * Guarda o agendamento criado pelo cliente.
-     */
     public function store(Request $request)
     {
         $dados = $request->validate([
@@ -63,9 +57,6 @@ class AgendamentoController extends Controller
             ->with('sucesso', 'Agendamento registado com sucesso! A oficina irá confirmar em breve.');
     }
 
-    /**
-     * Lista de agendamentos do cliente autenticado.
-     */
     public function meusAgendamentos()
     {
         $agendamentos = Agendamento::with('servico')
@@ -76,9 +67,6 @@ class AgendamentoController extends Controller
         return view('agendamentos.meus', compact('agendamentos'));
     }
 
-    /**
-     * Cliente ou Admin cancela um agendamento.
-     */
     public function cancelar(Agendamento $agendamento)
     {
         if (!auth()->user()->is_admin && auth()->id() !== $agendamento->user_id) {
@@ -90,9 +78,6 @@ class AgendamentoController extends Controller
         return back()->with('sucesso', 'Agendamento cancelado com sucesso.');
     }
 
-    /**
-     * Calendário de agendamentos para o Administrador.
-     */
     public function calendario(Request $request)
     {
         $ano = (int) $request->input('ano', Carbon::now()->year);
@@ -110,18 +95,14 @@ class AgendamentoController extends Controller
         $inicioMes = $dataAtual->copy()->startOfMonth();
         $fimMes = $dataAtual->copy()->endOfMonth();
 
-        // Agendamentos deste mês
         $agendamentos = Agendamento::with(['user', 'servico'])
             ->whereBetween('data_hora', [$inicioMes->copy()->startOfDay(), $fimMes->copy()->endOfDay()])
             ->orderBy('data_hora')
             ->get();
 
-        // Agrupar por data (YYYY-MM-DD)
         $agendamentosPorDia = $agendamentos->groupBy(fn($item) => $item->data_hora->format('Y-m-d'));
 
-        // Informações para desenhar a grelha do calendário
-        // 1 (Segunda) a 7 (Domingo) em ISO
-        $primeiroDiaSemana = $inicioMes->isoWeekday(); // 1 = Seg, 7 = Dom
+        $primeiroDiaSemana = $inicioMes->isoWeekday();
         $totalDiasMes = $inicioMes->daysInMonth;
         $ultimoDiaSemana = $fimMes->isoWeekday();
         $diasRestantes = 7 - $ultimoDiaSemana;
@@ -151,9 +132,6 @@ class AgendamentoController extends Controller
         ));
     }
 
-    /**
-     * Admin atualiza o estado do agendamento (Confirmar / Concluir / Cancelar).
-     */
     public function atualizarEstado(Request $request, Agendamento $agendamento)
     {
         $dados = $request->validate([

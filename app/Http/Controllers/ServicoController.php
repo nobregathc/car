@@ -87,9 +87,6 @@ public function index(Request $request)
             ->with('sucesso', 'Serviço eliminado com sucesso!');
     }
 
-    /**
-     * Envia a fotografia para o Cloudinary ou utiliza um URL do Cloudinary válido.
-     */
     private function resolverImagem(Request $request, ?Servico $servico = null): ?string
     {
         if ($request->hasFile('imagem')) {
@@ -154,7 +151,6 @@ public function index(Request $request)
         try {
             Cloudinary::uploadApi()->destroy($publicId, ['resource_type' => 'image']);
         } catch (\Throwable) {
-            // Ignora falhas na limpeza remota para não bloquear a operação principal
         }
     }
 

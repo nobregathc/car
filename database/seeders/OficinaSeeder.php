@@ -14,7 +14,6 @@ class OficinaSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Utilizadores
         $admin = User::updateOrCreate(
             ['email' => 'admin@oficina.pt'],
             [
@@ -33,7 +32,6 @@ class OficinaSeeder extends Seeder
             ]
         );
 
-        // 2. Categorias
         $catRevisoes = CategoriaServico::updateOrCreate(
             ['nome' => 'Revisões'],
             ['descricao' => 'Planos de manutenção periódica, mudanças de óleo, filtros e pré-inspeção.']
@@ -59,10 +57,8 @@ class OficinaSeeder extends Seeder
             ['descricao' => 'Recarga de gás, deteção de fugas, higienização e filtros de habitáculo.']
         );
 
-        // Limpar quaisquer imagens antigas (ex: Unsplash) para usar apenas Cloudinary
         Servico::where('imagem_url', 'like', '%unsplash.com%')->update(['imagem_url' => null]);
 
-        // 3. Serviços (preserva as fotografias Cloudinary já carregadas)
         $s1 = Servico::updateOrCreate(
             ['nome' => 'Mudança de Óleo e Filtros'],
             [
@@ -114,7 +110,6 @@ class OficinaSeeder extends Seeder
         );
 
         $servicosAdicionais = [
-            // Revisões
             [
                 'nome' => 'Revisão Completa (60.000 / 120.000 km)',
                 'categoria_servico_id' => $catRevisoes->id,
@@ -136,7 +131,6 @@ class OficinaSeeder extends Seeder
                 'preco' => 45.00,
                 'duracao_minutos' => 45,
             ],
-            // Mecânica Geral
             [
                 'nome' => 'Substituição de Discos e Pastilhas de Travão',
                 'categoria_servico_id' => $catMecanica->id,
@@ -172,7 +166,6 @@ class OficinaSeeder extends Seeder
                 'preco' => 40.00,
                 'duracao_minutos' => 40,
             ],
-            // Pneus e Alinhamento
             [
                 'nome' => 'Montagem e Calibragem de 2 Pneus',
                 'categoria_servico_id' => $catPneus->id,
@@ -194,7 +187,6 @@ class OficinaSeeder extends Seeder
                 'preco' => 15.00,
                 'duracao_minutos' => 20,
             ],
-            // Diagnóstico e Eletrónica
             [
                 'nome' => 'Teste e Substituição de Bateria',
                 'categoria_servico_id' => $catDiagnostico->id,
@@ -216,7 +208,6 @@ class OficinaSeeder extends Seeder
                 'preco' => 35.00,
                 'duracao_minutos' => 40,
             ],
-            // Ar Condicionado
             [
                 'nome' => 'Teste de Fugas de Ar Condicionado (UV)',
                 'categoria_servico_id' => $catAC->id,
@@ -245,7 +236,6 @@ class OficinaSeeder extends Seeder
             );
         }
 
-        // 4. Agendamentos de demonstração para o calendário
         $hoje = Carbon::today();
 
         Agendamento::updateOrCreate(

@@ -11,12 +11,10 @@
 
     <div class="bg-slate-900/70 rounded-2xl border border-slate-800/80 overflow-hidden">
         <div class="grid grid-cols-1 md:grid-cols-2">
-            <!-- Imagem -->
             <div class="h-64 md:h-full relative overflow-hidden bg-slate-950">
                 @include('partials.servico-imagem', ['servico' => $servico, 'class' => 'w-full h-full object-cover'])
             </div>
 
-            <!-- Informação do Serviço -->
             <div class="p-6 sm:p-8 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -29,7 +27,6 @@
                     <h1 class="text-2xl sm:text-3xl font-bold text-white mb-3 leading-tight">{{ $servico->nome }}</h1>
                     <p class="text-slate-300 text-sm leading-relaxed whitespace-pre-line mb-6">{{ $servico->descricao }}</p>
 
-                    <!-- Preço e Duração -->
                     <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 mb-6">
                         <div>
                             <span class="block text-xs text-slate-400">Preço</span>
@@ -42,7 +39,6 @@
                     </div>
                 </div>
 
-                <!-- Botões de Ação -->
                 <div class="pt-5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
                     @auth
                         @if(auth()->user()->is_admin)

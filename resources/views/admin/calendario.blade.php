@@ -4,7 +4,6 @@
 
 @section('conteudo')
     <div class="max-w-7xl mx-auto">
-        <!-- Cabeçalho e Navegação do Mês -->
         <div class="flex flex-wrap justify-between items-center mb-8 gap-4 bg-slate-900 p-6 rounded-3xl border border-slate-800 shadow-xl">
             <div>
                 <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Painel de Controlo • Oficina</span>
@@ -15,7 +14,6 @@
                 <p class="text-xs text-slate-400 mt-0.5">Visão mensal dos serviços marcados pelos clientes</p>
             </div>
 
-            <!-- Navegação de Mês -->
             <div class="flex items-center gap-3">
                 <a href="{{ route('admin.calendario', ['ano' => $mesAnterior->year, 'mes' => $mesAnterior->month]) }}" 
                    class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 text-xs font-bold transition flex items-center gap-1">
@@ -40,7 +38,6 @@
             </div>
         </div>
 
-        <!-- Estatísticas Rápidas do Mês -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
             <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 shadow-md">
                 <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total no Mês</span>
@@ -60,9 +57,7 @@
             </div>
         </div>
 
-        <!-- Grelha do Calendário Mensal -->
         <div class="bg-slate-900 rounded-3xl border border-slate-800 shadow-2xl overflow-hidden mb-10">
-            <!-- Cabeçalho dos Dias da Semana -->
             <div class="grid grid-cols-7 bg-slate-950 border-b border-slate-800 text-center py-3 text-xs font-bold uppercase tracking-wider text-slate-400">
                 <span>Seg</span>
                 <span>Ter</span>
@@ -73,14 +68,11 @@
                 <span class="text-red-400/80">Dom</span>
             </div>
 
-            <!-- Células dos Dias -->
             <div class="grid grid-cols-7 auto-rows-fr gap-px bg-slate-800">
-                {{-- Células vazias antes do primeiro dia do mês --}}
                 @for ($i = 1; $i < $primeiroDiaSemana; $i++)
                     <div class="min-h-[110px] sm:min-h-[130px] p-2 bg-slate-950/60 opacity-30"></div>
                 @endfor
 
-                {{-- Dias do mês --}}
                 @for ($dia = 1; $dia <= $totalDiasMes; $dia++)
                     @php
                         $dataDiaFormatada = sprintf('%04d-%02d-%02d', $ano, $mes, $dia);
@@ -89,7 +81,6 @@
                     @endphp
 
                     <div class="min-h-[110px] sm:min-h-[130px] p-2 bg-slate-900 flex flex-col justify-between hover:bg-slate-850 transition relative group">
-                        <!-- Topo da célula: Número do dia e contador -->
                         <div class="flex items-center justify-between mb-1.5">
                             <span class="w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold {{ $ehHoje ? 'bg-amber-500 text-slate-950 font-black shadow-md' : 'text-slate-300' }}">
                                 {{ $dia }}
@@ -101,7 +92,6 @@
                             @endif
                         </div>
 
-                        <!-- Lista de Marcações neste dia -->
                         <div class="space-y-1 overflow-y-auto max-h-[85px] pr-0.5">
                             @foreach($agendamentosDoDia as $item)
                                 <button type="button" 
@@ -127,19 +117,16 @@
                             @endforeach
                         </div>
 
-                        <!-- Espaço base invisível para alinhamento -->
                         <div class="h-0.5"></div>
                     </div>
                 @endfor
 
-                {{-- Células vazias após o último dia do mês para completar a grelha --}}
                 @for ($j = 0; $j < $diasRestantes; $j++)
                     <div class="min-h-[110px] sm:min-h-[130px] p-2 bg-slate-950/60 opacity-30"></div>
                 @endfor
             </div>
         </div>
 
-        <!-- Lista Resumida de Marcações deste Mês -->
         <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-xl">
             <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
                 <span class="w-2.5 h-5 bg-amber-500 rounded-full"></span>
@@ -212,7 +199,6 @@
         </div>
     </div>
 
-    <!-- Modal de Gestão de Agendamento -->
     <div id="modalDetalhes" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
             <button type="button" onclick="fecharModalDetalhes()" class="absolute top-5 right-5 text-slate-400 hover:text-white transition text-xl cursor-pointer">
@@ -247,7 +233,6 @@
                 </div>
             </div>
 
-            <!-- Formulário de Atualização de Estado -->
             <form id="formAtualizarEstado" method="POST" action="">
                 @csrf
                 @method('PATCH')
@@ -327,13 +312,11 @@
                 badge.className += 'bg-amber-500/20 text-amber-400 border border-amber-500/40';
             }
 
-            // Selecionar radio button correspondente
             const radios = document.getElementsByName('estado');
             for (let r of radios) {
                 r.checked = (r.value === data.estado);
             }
 
-            // Atualizar action da form
             document.getElementById('formAtualizarEstado').action = data.update_url;
 
             const modal = document.getElementById('modalDetalhes');
@@ -347,7 +330,6 @@
             modal.classList.add('hidden');
         }
 
-        // Fechar ao clicar fora
         document.getElementById('modalDetalhes').addEventListener('click', function(e) {
             if (e.target === this) {
                 fecharModalDetalhes();

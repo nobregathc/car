@@ -9,7 +9,6 @@
         </a>
     </div>
 
-    <!-- Cabeçalho da Categoria -->
     <div class="bg-slate-900/70 p-6 rounded-2xl border border-slate-800/80 mb-8">
         <div class="flex flex-wrap justify-between items-start gap-4">
             <div>
@@ -36,7 +35,6 @@
         </div>
     </div>
 
-    <!-- Lista de Serviços desta Categoria -->
     <div class="flex justify-between items-center mb-5">
         <h2 class="text-base font-semibold text-white">
             Serviços ({{ $servicos->total() }})

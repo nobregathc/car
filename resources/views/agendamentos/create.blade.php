@@ -19,7 +19,6 @@
             <form action="{{ route('agendamentos.store') }}" method="POST" class="space-y-5">
                 @csrf
 
-                <!-- Serviço -->
                 <div>
                     <label for="servico_id" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
                         Serviço Pretendido *
@@ -37,7 +36,6 @@
                     @enderror
                 </div>
 
-                <!-- Data e Hora -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="data" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
@@ -79,7 +77,6 @@
                     </div>
                 </div>
 
-                <!-- Dados do Veículo -->
                 <div>
                     <label for="veiculo" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
                         Dados do Veículo (Marca, Modelo e Matrícula)
@@ -95,7 +92,6 @@
                     @enderror
                 </div>
 
-                <!-- Observações / Notas -->
                 <div>
                     <label for="observacoes" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
                         Notas ou Sintomas detetados (opcional)
@@ -110,7 +106,6 @@
                     @enderror
                 </div>
 
-                <!-- Botões -->
                 <div class="pt-4 border-t border-slate-800 flex justify-end gap-3">
                     <a href="{{ route('servicos.index') }}" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">
                         Cancelar

@@ -10,7 +10,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Informações -->
             <div class="bg-slate-900/70 p-6 rounded-2xl border border-slate-800/80 flex flex-col justify-between gap-6">
                 <div class="space-y-4 text-xs text-slate-300">
                     <div>
@@ -35,7 +34,6 @@
                 </div>
             </div>
 
-            <!-- Formulário -->
             <div class="md:col-span-2 bg-slate-900/70 p-6 rounded-2xl border border-slate-800/80">
                 <form action="{{ route('contacto.enviar') }}" method="POST" class="space-y-4">
                     @csrf

@@ -18,7 +18,6 @@ class CategoriaServicoController extends Controller
 
     public function show(CategoriaServico $categoria)
     {
-        // Carrega os serviços associados a esta categoria (Relação 1:N)
         $servicos = $categoria->servicos()
             ->orderBy('nome')
             ->paginate(9);
@@ -76,7 +75,6 @@ class CategoriaServicoController extends Controller
 
     public function destroy(CategoriaServico $categoria)
     {
-        // Como a migration tem onDelete('cascade'), os serviços associados são eliminados automaticamente
         $categoria->delete();
 
         return redirect()

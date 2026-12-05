@@ -45,7 +45,6 @@ class PaginaController extends Controller
             'mensagem.min' => 'A mensagem deve ter pelo menos 10 caracteres.',
         ]);
 
-        // Envio de email simples (usa MAIL_MAILER=log no .env se ainda não configuraste SMTP)
         Mail::raw(
             "Nova mensagem de contacto no portal AutoFix:\n\n" .
             "Nome: {$dados['nome']}\n" .

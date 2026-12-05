@@ -18,7 +18,6 @@
         @endauth
     </div>
 
-    <!-- Barra de Filtros -->
     <div class="flex flex-wrap justify-between items-center gap-3 mb-7 bg-slate-900/70 p-3.5 rounded-2xl border border-slate-800/80">
         <form method="GET" action="{{ route('servicos.index') }}" class="flex items-center gap-2">
             <select name="categoria" onchange="this.form.submit()" class="rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs px-3.5 py-2 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none">
